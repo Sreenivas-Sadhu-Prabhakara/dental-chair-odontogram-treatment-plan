@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Dental Chair: Odontogram, Treatment Plan &amp; Lab-Case Tracker · Open MSME</title>
+<meta name="description" content="A free, offline tool for dental clinics: a clickable FDI odontogram with tooth-by-tooth history, an itemised treatment plan and estimate, billing per completed procedure, and a dental-lab case board that flags overdue crowns, dentures and aligners.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Dental Chair <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Dental clinics · India and the Philippines</p>
+    <h1>Odontogram, treatment plan and dental-lab case tracker</h1>
+    <p class="lede">Dentists chart findings on paper, quote from memory, and lose track of the crown that went to the lab two weeks ago. This keeps every tooth's history, turns the plan into an itemised estimate, bills each procedure once it is done, and keeps every lab case on one board until it is fitted.</p>
+    <div class="who">
+      <span class="pill">Single- and multi-chair clinics</span>
+      <span class="pill reg">FDI notation, ISO 3950:2016 · Universal shown beside</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <div class="featgrid">
+      <div class="feat">
+        <h3>A clickable odontogram</h3>
+        <p>Permanent and primary teeth, drawn as you face the patient. Each tooth shows its FDI number, its Universal number and marks for findings, planned and done work, and whether it is recorded missing.</p>
+      </div>
+      <div class="feat">
+        <h3>Every tooth has a history</h3>
+        <p>Findings and procedures on a tooth, in date order. Nothing is edited or deleted: a correction is a new entry that supersedes the old one and is marked; a void strikes an entry through and keeps it.</p>
+      </div>
+      <div class="feat">
+        <h3>Plan, estimate, bill</h3>
+        <p>Plan procedures per tooth (or for the whole mouth) from your own price list. The estimate, work still to do, work done and not yet billed, and work billed are all worked out from the record. Only completed procedures can be billed, each once.</p>
+      </div>
+      <div class="feat">
+        <h3>The lab case board</h3>
+        <p>Impression sent, try-in, sent back, received, fitted, with lab, material, shade and batch. Overdue cases are red, and so is work that has waited at the clinic longer than your limit. The board judges against today each time you open it.</p>
+      </div>
+      <div class="feat">
+        <h3>Batch recall</h3>
+        <p>Which patients got lot ZR-24-0918? Case, spaces and punctuation are ignored, near misses are listed beside the answer, and cases with no batch recorded are counted, because no search can find them.</p>
+      </div>
+      <div class="feat">
+        <h3>A record that shows tampering</h3>
+        <p>Every entry carries a SHA-256 hash of its content and of the entry before it. The chain check names the first entry that was altered, removed, reordered or back-dated in the data file.</p>
+      </div>
+    </div>
+
+    <h2>Who it's for</h2>
+    <p>Dental clinics in <strong>India</strong> and the <strong>Philippines</strong> with one chair or a few, where the dentist or the front desk keeps the chart, the quote and the lab book by hand. It runs on the clinic's own computer; there is no account and nothing is sent anywhere.</p>
+
+    <h2>A worked example (made up)</h2>
+    <p>The patient, the fees, the lab and the batch below are invented, to show the arithmetic. Your own fees go in the price list; the tool ships with none.</p>
+    <ol class="steps">
+      <li>Kavya, born 1990, has caries on tooth <strong>36</strong> (Universal 19, lower left first molar) on the distal and occlusal surfaces, recorded as <code>DO</code>, which the tool writes as <code>OD</code>.</li>
+      <li>The plan: root canal on 36 at ₹6,500.00, a zirconia crown on 36 at ₹12,000.00, a composite on <strong>16</strong> (Universal 3) <code>MO</code> at ₹1,800.50, and a scaling for the whole mouth at ₹1,200.00. The estimate is 6,500.00 + 12,000.00 + 1,800.50 + 1,200.00 = <strong>₹21,500.50</strong>.</li>
+      <li>The root canal, the composite and the scaling are done that day. Done, not billed: 6,500.00 + 1,800.50 + 1,200.00 = <strong>₹9,500.50</strong>; still to do: ₹12,000.00.</li>
+      <li>Bill 1 is issued for those three: <strong>₹9,500.50</strong>. Trying to put the crown on it is refused, because it is not done; trying to bill the root canal again is refused, because it is already on bill 1.</li>
+      <li>The crown impression went to the lab on 18 December, due back 26 December. On 28 December the board shows it red: <em>overdue, 2 days late</em>.</li>
+      <li>Recording a finding on surface <code>O</code> of tooth 11 is refused, because an incisor has no occlusal surface: use <code>I</code>, incisal.</li>
+    </ol>
+
+    <h2>The rules it implements</h2>
+    <p><strong>Tooth numbers: FDI two-digit notation, ISO 3950:2016</strong> (Dentistry — Designation system for teeth and areas of the oral cavity). The first digit is the quadrant (1 upper right, 2 upper left, 3 lower left, 4 lower right, 5 to 8 the same for primary teeth), the second the position from the midline. 19, 29 or 56 are refused because no such tooth exists. FDI is the only form stored.</p>
+    <p><strong>Universal numbers, as endorsed by the American Dental Association,</strong> are shown beside every FDI number and never typed in: 1 to 32 for permanent teeth from the upper right third molar, A to T for primary teeth from the upper right second molar. Showing both means a dentist trained on either system reads the same tooth; storing one means a "14" can never be read in the wrong system.</p>
+    <p><strong>Surfaces</strong> are written M, O, I, D, B and L (mesial, occlusal, incisal, distal, buccal or labial, lingual or palatal). The letters and their order are this tool's own convention. The one rule it enforces is anatomical: incisors and canines have an incisal edge and no occlusal surface; premolars and molars the reverse.</p>
+    <p><strong>Lab board colours</strong> are this tool's own convention: amber within 2 days of the due date, and a waiting limit at the clinic of 14 days by default, which you set.</p>
+
+    <h2>Related Open MSME tools</h2>
+    <p>For the rest of the clinic, use the tools already built rather than this one: <a href="https://sreenivas-sadhu-prabhakara.github.io/abha-linked-solo-clinic-emr/">ABHA-Linked Solo Clinic EMR</a> for the general medical record, <a href="https://sreenivas-sadhu-prabhakara.github.io/clinic-token-queue-board/">Clinic Token &amp; Queue Board</a> for the waiting room, <a href="https://sreenivas-sadhu-prabhakara.github.io/philhealth-konsulta-claim-helper/">PhilHealth Konsulta Claim Helper</a> for claims, and <a href="https://sreenivas-sadhu-prabhakara.github.io/bio-medical-waste-manifest-tracker/">Bio-Medical Waste Manifest Tracker</a> for clinical waste.</p>
+
+    <h2>How to run it</h2>
+    <pre tabindex="0"><code>git clone https://github.com/sreenivas-sadhu-prabhakara/dental-chair-odontogram-treatment-plan
+cd dental-chair-odontogram-treatment-plan
+go build
+./dental-chair-odontogram-treatment-plan -addr 127.0.0.1:8080 -data ./clinic-data.json</code></pre>
+    <p>Then open <code>http://127.0.0.1:8080</code>. It needs Go 1.25 or newer to build, and nothing else. The whole record is the one file given to <code>-data</code>: back it up, and keep it where only the clinic can read it, because it holds every patient's dental record. The tool writes it readable by its owner only.</p>
+
+    <div class="note">
+      <p><strong>What it does not do.</strong> It is not a GST tax invoice or a BIR-registered invoice or receipt, and it computes no tax. It does not track payments, discounts, insurance or PhilHealth claims, appointments, X-rays or consent forms. It does not judge clinical findings or suggest treatment. It does not sync between computers: it is one record on one machine. A lab case you never entered cannot appear on the board, and an empty board says exactly that.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

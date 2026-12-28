@@ -1,0 +1,17 @@
+# the built binary
+/dental-chair-odontogram-treatment-plan
+/dental-chair-odontogram-treatment-plan.exe
+
+# the clinic record: patient health data, never commit it
+*-data.json
+*-data.json.tmp-*
+
+# scratch space for local test runs
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

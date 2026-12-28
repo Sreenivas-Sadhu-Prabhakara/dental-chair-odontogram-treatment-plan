@@ -1,0 +1,174 @@
+/* Dental Chair — the components the shared kit does not carry: the tooth
+   chart, stacked item cards, the lab board and the printable bill. Built from
+   the kit's tokens so light and dark both work. */
+
+.tabs { margin: 18px 0; }
+.panel { margin-bottom: 22px; }
+.panel h3.sub { margin: 26px 0 8px; font-size: .98rem; }
+.panel p.hint, .sheet p.hint { font-size: .85rem; color: var(--ink-3); max-width: 72ch; margin: 0 0 12px; }
+
+.flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+.alarm { font-size: .9rem; font-weight: 600; border-radius: 8px; padding: 12px 14px; margin: 18px 0 0;
+  border: 1px solid var(--bad); background: var(--surface); color: var(--bad); }
+.empty { font-size: .9rem; color: var(--ink-3); }
+
+.patientline { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: end; margin: 22px 0 0; }
+.patientline .field { margin: 0; }
+.who-now { margin: 0 0 10px; font-weight: 700; overflow-wrap: anywhere; }
+.row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.row2 > *, .row3 > * { min-width: 0; }
+input[type=date] { width: 100%; font: inherit; font-size: .95rem; padding: 10px 12px; border-radius: 9px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); }
+
+/* counts strip */
+.counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 16px; }
+.counts .c { flex: 1 1 150px; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface-2); padding: 10px 12px; }
+.counts .c .n { font-size: 1.2rem; font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.counts .c .l { font-size: .72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.counts .c.red { border-left: 3px solid var(--bad); }
+.counts .c.red .n { color: var(--bad); }
+.counts .c.amber { border-left: 3px solid var(--warn); }
+.counts .c.amber .n { color: var(--warn); }
+.counts .c.green { border-left: 3px solid var(--ok); }
+.counts .c.green .n { color: var(--ok); }
+.counts .c.grey { border-left: 3px solid var(--line-2); }
+
+.chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono);
+  font-size: .72rem; padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+  border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--ink-3); }
+.chip.red { color: var(--bad); }
+.chip.red::before { background: var(--bad); }
+.chip.amber { color: var(--warn); }
+.chip.amber::before { background: var(--warn); }
+.chip.green { color: var(--ok); }
+.chip.green::before { background: var(--ok); }
+
+.basis { display: inline-block; font-family: var(--mono); font-size: .68rem; padding: 2px 7px; margin-left: 6px;
+  border-radius: 5px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); }
+
+/* the tooth chart */
+.dentition { margin: 0 0 14px; }
+.odonto { display: grid; gap: 14px; margin: 0 0 8px; }
+.arch { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.arch.upper { border-bottom: 2px solid var(--line-2); padding-bottom: 12px; }
+.quad { min-width: 0; }
+.quad.q0 { border-right: 2px solid var(--line-2); padding-right: 6px; }
+.quad.q1 { padding-left: 6px; }
+.qlabel { display: block; font-size: .72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 5px; }
+.quad.q1 .qlabel { text-align: right; }
+.arch.lower .qlabel { margin: 5px 0 0; }
+.arch.lower .quad { display: flex; flex-direction: column-reverse; }
+.strip { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.odonto.prim .strip { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.tooth { font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  min-height: 58px; padding: 5px 2px; border-radius: 8px; border: 1px solid var(--line-2);
+  background: var(--surface); color: var(--ink); min-width: 0; }
+.tooth:hover { border-color: var(--ink-3); }
+.tooth:focus-visible { outline: 2px solid var(--tool); outline-offset: 1px; }
+.tooth .fdi { font-family: var(--mono); font-weight: 700; font-size: .92rem; }
+.tooth .uni { font-family: var(--mono); font-size: .68rem; color: var(--ink-3); }
+.tooth .marks { display: flex; gap: 2px; flex-wrap: wrap; justify-content: center; min-height: 15px; }
+.tooth.sel { border: 2px solid var(--tool); background: color-mix(in srgb, var(--tool) 10%, var(--surface)); }
+.tooth.missing { background: var(--surface-2); }
+.tooth.missing .fdi { text-decoration: line-through; }
+.mk { font-family: var(--mono); font-size: .64rem; font-weight: 700; line-height: 1; padding: 2px 3px; border-radius: 3px;
+  border: 1px solid var(--line-2); color: var(--ink-2); background: var(--surface); }
+.mk.f { color: var(--warn); }
+.mk.p { color: var(--tool-text); }
+.mk.d { color: var(--ok); }
+.mk.x { color: var(--bad); }
+.legend { font-size: .8rem; color: var(--ink-3); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+.history { list-style: none; padding: 0; margin: 8px 0 12px; }
+.history li { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; font-size: .87rem; color: var(--ink-2);
+  padding: 7px 0; border-top: 1px solid var(--line); }
+.history .when { font-family: var(--mono); font-size: .76rem; color: var(--ink-3); }
+.history .what { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
+.struck .what, .struck .iname, .struck .pname { text-decoration: line-through; }
+
+.twoforms { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.twoforms > * { min-width: 0; }
+.sheet { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; margin: 14px 0;
+  border-top: 3px solid var(--tool); background: var(--surface); }
+.sheet h3 { margin: 0 0 8px; font-size: 1rem; }
+.correcting { font-size: .85rem; font-weight: 600; color: var(--warn); margin: 0 0 10px; }
+ul.ticks, ul.hits { list-style: none; padding: 0; margin: 0 0 12px; }
+ul.ticks li, ul.hits li { border-top: 1px solid var(--line); font-size: .88rem; color: var(--ink-2); padding: 8px 2px; overflow-wrap: anywhere; }
+ul.ticks label { display: flex; gap: 10px; align-items: baseline; cursor: pointer; }
+
+/* stacked cards: they read the same on a phone and a desktop */
+.item { border: 1px solid var(--line); border-left: 3px solid var(--tool); border-radius: var(--radius);
+  background: var(--surface); padding: 12px 14px; margin: 10px 0; min-width: 0; }
+.item.amber, .item.case.amber { border-left-color: var(--warn); }
+.item.green, .item.case.green { border-left-color: var(--ok); }
+.item.grey, .item.case.grey { border-left-color: var(--line-2); }
+.item.case.red { border-left-color: var(--bad); }
+.ihead { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; justify-content: space-between; }
+.iname { font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+.ifee { font-family: var(--mono); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.itooth, .istatus { margin: 4px 0 0; font-size: .86rem; color: var(--ink-2); overflow-wrap: anywhere; }
+.item.case.red .istatus { color: var(--bad); font-weight: 700; }
+.iacts { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end; margin: 10px 0 0; }
+.mini { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 0 1 180px; }
+.mini label { font-size: .74rem; color: var(--ink-3); }
+.mini input, .mini select { padding: 6px 8px; font-size: .85rem; }
+button.small { font: inherit; font-size: .8rem; cursor: pointer; padding: 7px 11px; border-radius: 7px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); }
+button.small:hover { color: var(--ink); border-color: var(--ink-3); }
+button.small.danger:hover { color: var(--bad); border-color: var(--bad); }
+details.stage { margin: 10px 0 0; }
+details.stage summary { cursor: pointer; font-size: .86rem; font-weight: 600; color: var(--ink-2); }
+dl.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px 14px; margin: 10px 0 0; }
+dl.facts div { min-width: 0; }
+dl.facts dt { font-size: .7rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+dl.facts dd { margin: 1px 0 0; font-size: .86rem; overflow-wrap: anywhere; }
+
+.plist .prow { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; border-top: 1px solid var(--line); padding: 9px 0; }
+.prow .pname { font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+.prow .pmeta { font-size: .84rem; color: var(--ink-3); flex: 1 1 160px; overflow-wrap: anywhere; }
+.loglist .lrow { border-top: 1px solid var(--line); padding: 8px 0; display: flex; flex-direction: column; gap: 2px; }
+.lrow .when { font-family: var(--mono); font-size: .74rem; color: var(--ink-3); overflow-wrap: anywhere; }
+.lrow .what { font-size: .86rem; color: var(--ink-2); overflow-wrap: anywhere; }
+
+.verdict { border-radius: var(--radius); border: 1px solid var(--line); padding: 16px 18px; margin: 4px 0 14px; }
+.verdict.yes { border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+.verdict.no { border-color: var(--bad); }
+.verdict .k { margin: 0; font-size: .76rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; }
+.verdict .v { font-size: 1.2rem; font-weight: 800; margin: 2px 0 4px; }
+.verdict.yes .v { color: var(--ok); }
+.verdict.no .v { color: var(--bad); }
+.verdict .sub { margin: 0; font-size: .82rem; color: var(--ink-2); font-family: var(--mono); overflow-wrap: anywhere; }
+.verdict-line { font-weight: 700; margin: 12px 0 6px; }
+.verdict-line.none { color: var(--warn); }
+.warnline { font-size: .86rem; color: var(--warn); font-weight: 600; margin: 10px 0 6px; }
+.cycle-warn { font-size: .85rem; border-radius: 8px; padding: 11px 14px; margin: 0 0 14px;
+  border: 1px solid var(--line); border-left: 3px solid var(--bad); background: var(--surface-2); color: var(--bad); }
+
+#data-file { max-width: 28ch; }
+#data-file-full { overflow-wrap: anywhere; white-space: pre-wrap; }
+.printonly { display: none; }
+
+@media (max-width: 720px) {
+  .twoforms, .row2, .row3, .patientline { grid-template-columns: minmax(0, 1fr); }
+  /* On a phone each quadrant gets the full width, so a tooth is a finger wide. */
+  .arch { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .quad.q0 { border-right: none; padding-right: 0; }
+  .quad.q1 { padding-left: 0; }
+  .quad.q1 .qlabel { text-align: left; }
+  .arch.lower .quad { flex-direction: column; }
+  .arch.lower .qlabel { margin: 0 0 5px; }
+  #data-file { display: none; }
+  .mini { flex-basis: 100%; }
+}
+
+@media print {
+  body.printing main > *:not(#print-bill), body.printing .topbar, body.printing .foot { display: none !important; }
+  body.printing #print-bill { display: block; }
+  #print-bill h2 { font-size: 1.2rem; margin: 0 0 6px; }
+  #print-bill .small-print { font-size: .78rem; color: #333; margin-top: 18px; }
+}

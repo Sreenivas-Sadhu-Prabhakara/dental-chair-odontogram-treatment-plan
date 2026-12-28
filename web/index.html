@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Dental Chair: Odontogram, Treatment Plan &amp; Lab Cases · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Dental Chair <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where the clinic record is stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Dental clinics · India and the Philippines</p>
+    <h1>Odontogram, treatment plan and dental-lab case board</h1>
+    <p class="lede">Record findings and procedures tooth by tooth, turn them into an itemised estimate, bill each procedure once it is done, and keep every crown, denture and aligner sent to the lab on one board until it is fitted.</p>
+    <div class="who">
+      <span class="pill">Single- and multi-chair clinics</span>
+      <span class="pill reg">FDI tooth numbers (ISO 3950) · Universal shown beside</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <p class="alarm" id="chain-alarm" role="alert" hidden></p>
+
+  <div class="patientline">
+    <div class="field">
+      <label for="patient">Patient <span class="hint">every chart, plan and bill below is for this patient</span></label>
+      <select id="patient"><option value="">Choose a patient</option></select>
+    </div>
+    <p class="who-now" id="who-now" aria-live="polite">No patient chosen.</p>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="chart" aria-pressed="true">Chart</button>
+    <button type="button" data-tab="plan" aria-pressed="false">Plan &amp; bills</button>
+    <button type="button" data-tab="lab" aria-pressed="false">Lab cases</button>
+    <button type="button" data-tab="patients" aria-pressed="false">Patients</button>
+    <button type="button" data-tab="fees" aria-pressed="false">Price list</button>
+    <button type="button" data-tab="records" aria-pressed="false">Record &amp; settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── chart ───────── -->
+  <section class="card panel" id="panel-chart">
+    <h2>Odontogram</h2>
+    <p class="hint">Drawn as you face the patient: the patient's right is on your left. Numbers are FDI (ISO 3950); the small number under each is the Universal number for the same tooth. Click a tooth to see its history and record on it.</p>
+    <div class="seg dentition" role="group" aria-label="Dentition">
+      <button type="button" id="dent-perm" aria-pressed="true">Permanent teeth</button>
+      <button type="button" id="dent-prim" aria-pressed="false">Primary teeth</button>
+    </div>
+    <div class="seg dentition" role="group" aria-label="Items not on one tooth">
+      <button type="button" id="whole-mouth" aria-pressed="false">Whole mouth / not one tooth (scaling, X-ray, consultation)</button>
+    </div>
+    <div class="odonto" id="odonto" role="group" aria-label="Tooth chart"></div>
+    <p class="legend"><span class="mk f">F</span> finding <span class="mk p">P</span> planned <span class="mk d">D</span> done <span class="mk x">✕</span> recorded missing</p>
+
+    <div id="tooth-pane" hidden>
+      <h3 class="sub" id="tooth-title"></h3>
+      <ol class="history" id="tooth-history"></ol>
+
+      <div class="twoforms">
+        <form class="sheet" id="finding-form">
+          <h3>Record a finding</h3>
+          <p class="correcting" id="finding-correcting" hidden></p>
+          <div class="field">
+            <label for="f-condition">What was seen</label>
+            <select id="f-condition" required></select>
+          </div>
+          <div class="field">
+            <label for="f-surfaces">Surfaces <span class="hint">M O I D B L; leave empty for the whole tooth</span></label>
+            <input type="text" id="f-surfaces" autocomplete="off" placeholder="e.g. MOD">
+          </div>
+          <div class="field">
+            <label for="f-date">Seen on <span class="hint">empty means today</span></label>
+            <div class="inp"><input type="date" id="f-date"></div>
+          </div>
+          <div class="field">
+            <label for="f-note">Note</label>
+            <input type="text" id="f-note" autocomplete="off">
+          </div>
+          <div class="field" id="f-reason-field" hidden>
+            <label for="f-reason">Why it is being corrected</label>
+            <input type="text" id="f-reason" autocomplete="off">
+          </div>
+          <div class="btnrow"><button class="btn primary" type="submit">Record finding</button><button class="btn ghost" type="button" data-cancel-correct="finding" hidden>Stop correcting</button></div>
+        </form>
+
+        <form class="sheet" id="plan-form">
+          <h3>Plan a procedure</h3>
+          <p class="correcting" id="plan-correcting" hidden></p>
+          <div class="field">
+            <label for="p-fee-pick">From your price list</label>
+            <select id="p-fee-pick"><option value="">Type it in below</option></select>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="p-code">Code <span class="hint">your own</span></label>
+              <input type="text" id="p-code" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label for="p-fee">Quoted fee <span class="hint" id="p-cur">INR</span></label>
+              <input type="text" id="p-fee" inputmode="decimal" autocomplete="off" required placeholder="e.g. 4,500">
+            </div>
+          </div>
+          <div class="field">
+            <label for="p-name">Procedure</label>
+            <input type="text" id="p-name" autocomplete="off" required>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="p-surfaces">Surfaces</label>
+              <input type="text" id="p-surfaces" autocomplete="off" placeholder="e.g. MO">
+            </div>
+            <div class="field">
+              <label for="p-date">Planned on <span class="hint">empty means today</span></label>
+              <div class="inp"><input type="date" id="p-date"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="p-note">Note</label>
+            <input type="text" id="p-note" autocomplete="off">
+          </div>
+          <div class="field" id="p-reason-field" hidden>
+            <label for="p-reason">Why it is being corrected</label>
+            <input type="text" id="p-reason" autocomplete="off">
+          </div>
+          <div class="btnrow"><button class="btn primary" type="submit">Add to plan</button><button class="btn ghost" type="button" data-cancel-correct="plan" hidden>Stop correcting</button></div>
+        </form>
+      </div>
+    </div>
+    <p class="empty" id="chart-empty">Choose a patient above, or register one under Patients.</p>
+  </section>
+
+  <!-- ───────── plan & bills ───────── -->
+  <section class="card panel" id="panel-plan" hidden>
+    <h2>Treatment plan, estimate and bills</h2>
+    <div class="counts" id="plan-counts"></div>
+    <p class="cycle-warn" id="mixed-warn" hidden>This plan holds fees in two currencies. They are totalled apart and never added together.</p>
+    <div id="plan-list" class="items"></div>
+    <p class="empty" id="plan-empty">Nothing planned for this patient yet. Plan procedures from the Chart.</p>
+
+    <form class="sheet" id="bill-form" hidden>
+      <h3>Bill completed procedures</h3>
+      <p class="hint">Only procedures marked done and not yet billed can be ticked. Each can go on one bill only.</p>
+      <ul class="ticks" id="bill-ticks"></ul>
+      <div class="field">
+        <label for="b-date">Bill date <span class="hint">empty means today</span></label>
+        <div class="inp"><input type="date" id="b-date"></div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Issue bill</button></div>
+    </form>
+
+    <h3 class="sub">Bills</h3>
+    <div id="bill-list"></div>
+    <p class="note">A bill here is this tool's own statement of charges. It is not a GST tax invoice and not a BIR-registered invoice or receipt, and it computes no tax. Payments received are not tracked.</p>
+  </section>
+
+  <!-- ───────── lab ───────── -->
+  <section class="card panel" id="panel-lab" hidden>
+    <h2>Dental-lab case board</h2>
+    <div class="counts" id="lab-counts"></div>
+    <div id="lab-rows"></div>
+    <p class="empty" id="lab-empty" hidden>No lab cases are recorded. That is not the same as none being out: a case you never entered cannot appear here.</p>
+    <p class="note">Red: overdue from the lab, or waiting at the clinic longer than your limit. Amber: due back within <span id="soon-days">2</span> days, at the clinic for a try-in, or received and not fitted. Green: at the lab with time to spare. The board judges against today's date each time it is opened.</p>
+
+    <form class="sheet" id="lab-form">
+      <h3>Send a case to the lab</h3>
+      <p class="hint" id="lab-for">For the patient chosen above.</p>
+      <p class="correcting" id="lab-correcting" hidden></p>
+      <div class="row2">
+        <div class="field">
+          <label for="l-work">Work</label>
+          <input type="text" id="l-work" autocomplete="off" required placeholder="e.g. crown, complete denture, aligners">
+        </div>
+        <div class="field">
+          <label for="l-lab">Lab</label>
+          <input type="text" id="l-lab" autocomplete="off" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="l-teeth">Teeth, FDI <span class="hint">comma separated, e.g. 36, 37; empty for a whole arch</span></label>
+        <input type="text" id="l-teeth" autocomplete="off" inputmode="numeric">
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="l-material">Material</label>
+          <input type="text" id="l-material" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="l-shade">Shade <span class="hint">and guide</span></label>
+          <input type="text" id="l-shade" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="l-batch">Batch / lot</label>
+          <input type="text" id="l-batch" autocomplete="off">
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="l-sent">Impression sent on <span class="hint">empty means today</span></label>
+          <div class="inp"><input type="date" id="l-sent"></div>
+        </div>
+        <div class="field">
+          <label for="l-due">Lab promised it back by</label>
+          <div class="inp"><input type="date" id="l-due" required></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="l-note">Note</label>
+        <input type="text" id="l-note" autocomplete="off">
+      </div>
+      <div class="field" id="l-reason-field" hidden>
+        <label for="l-reason">Why it is being corrected</label>
+        <input type="text" id="l-reason" autocomplete="off">
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Record case</button><button class="btn ghost" type="button" data-cancel-correct="lab" hidden>Stop correcting</button></div>
+    </form>
+
+    <form class="sheet" id="batch-form">
+      <h3>Which patients got this batch?</h3>
+      <p class="hint">Case, spaces and punctuation are ignored, and near misses are listed beside the result.</p>
+      <div class="field">
+        <label for="batch-q">Batch or lot number</label>
+        <input type="text" id="batch-q" autocomplete="off" required>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Search</button></div>
+      <div id="batch-out"></div>
+    </form>
+  </section>
+
+  <!-- ───────── patients ───────── -->
+  <section class="card panel" id="panel-patients" hidden>
+    <h2>Patients</h2>
+    <form class="sheet" id="patient-form">
+      <h3 id="patient-form-title">Register a patient</h3>
+      <p class="correcting" id="patient-correcting" hidden></p>
+      <div class="field">
+        <label for="pt-name">Full name</label>
+        <input type="text" id="pt-name" autocomplete="off" required>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="pt-year">Year of birth</label>
+          <input type="number" id="pt-year" min="1900" max="2100" step="1">
+        </div>
+        <div class="field">
+          <label for="pt-phone">Phone</label>
+          <input type="text" id="pt-phone" autocomplete="off" inputmode="tel">
+        </div>
+        <div class="field">
+          <label for="pt-file">Clinic file no.</label>
+          <input type="text" id="pt-file" autocomplete="off">
+        </div>
+      </div>
+      <div class="field" id="pt-reason-field" hidden>
+        <label for="pt-reason">Why it is being corrected</label>
+        <input type="text" id="pt-reason" autocomplete="off">
+      </div>
+      <div id="lookalikes"></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Register</button><button class="btn ghost" type="button" data-cancel-correct="patient" hidden>Stop correcting</button></div>
+    </form>
+    <div id="patient-list" class="plist"></div>
+    <p class="empty" id="patient-empty">No patients registered yet.</p>
+  </section>
+
+  <!-- ───────── fees ───────── -->
+  <section class="card panel" id="panel-fees" hidden>
+    <h2>Your price list</h2>
+    <p class="hint">Your clinic's own fees. The tool ships with none. A fee is copied into each plan item when it is planned, so changing a price here never changes a quote already given; the tool lists the unbilled items still at the old fee.</p>
+    <form class="sheet" id="fee-form">
+      <div class="row3">
+        <div class="field">
+          <label for="fee-code">Code</label>
+          <input type="text" id="fee-code" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="fee-name">Procedure</label>
+          <input type="text" id="fee-name" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="fee-amount">Fee <span class="hint" id="fee-cur">INR</span></label>
+          <input type="text" id="fee-amount" inputmode="decimal" autocomplete="off" required>
+        </div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Set price</button></div>
+    </form>
+    <div id="fee-list" class="plist"></div>
+    <p class="empty" id="fee-empty">No prices set. You can still plan procedures by typing the fee each time.</p>
+  </section>
+
+  <!-- ───────── records ───────── -->
+  <section class="card panel" id="panel-records" hidden>
+    <h2>Record, chain check and settings</h2>
+    <div id="verify-out"></div>
+    <p class="hint">Every entry carries a SHA-256 hash of its own content and of the entry before it. Altering, removing or reordering an entry in the data file breaks the chain at that entry, and this check names it. Entries cut off the end leave nothing to disagree with: write down the head hash from time to time and compare.</p>
+
+    <form class="sheet" id="settings-form">
+      <h3>Clinic settings</h3>
+      <div class="field">
+        <label for="s-clinic">Clinic name <span class="hint">printed on bills</span></label>
+        <input type="text" id="s-clinic" autocomplete="off">
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="s-currency">Currency for new fees</label>
+          <select id="s-currency"><option value="INR">INR, rupees</option><option value="PHP">PHP, pesos</option></select>
+        </div>
+        <div class="field">
+          <label for="s-wait">Days a case may wait at the clinic <span class="hint">before it turns red; your own limit</span></label>
+          <input type="number" id="s-wait" min="1" max="365" step="1">
+        </div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save settings</button></div>
+    </form>
+
+    <form class="sheet" id="void-form">
+      <h3>Void an entry recorded in error</h3>
+      <p class="hint">Nothing is ever deleted. A void is a new entry that cancels an earlier one; the original stays in the record, struck through. An entry that others depend on (a done procedure on a bill, a patient with a chart) cannot be voided until those are.</p>
+      <div class="row2">
+        <div class="field">
+          <label for="v-seq">Entry number</label>
+          <input type="number" id="v-seq" min="1" step="1" required>
+        </div>
+        <div class="field">
+          <label for="v-reason">Why</label>
+          <input type="text" id="v-reason" autocomplete="off" required>
+        </div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Void entry</button></div>
+    </form>
+
+    <h3 class="sub">Data file</h3>
+    <pre tabindex="0" id="data-file-full"></pre>
+    <p class="hint">Back up this one file. Anyone who can read it can read every patient's record: keep it on a machine only the clinic uses.</p>
+
+    <h3 class="sub">Every entry, newest first</h3>
+    <div id="log-list" class="loglist"></div>
+  </section>
+
+  <!-- ───────── printable bill ───────── -->
+  <section id="print-bill" class="printonly" aria-hidden="true"></section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>No network access. No accounts. The record stays on this machine.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
