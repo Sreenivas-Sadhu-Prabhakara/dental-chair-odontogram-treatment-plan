@@ -287,10 +287,27 @@ func (l *Log) validate(v *View, e *Entry, today string, confirm bool) ([]string,
 		}
 		e.DueDate = due
 		if e.Corrects != 0 {
-			for _, s := range v.Cases[e.Corrects].Steps {
+			c := v.Cases[e.Corrects]
+			var sentBack LabStep
+			for _, s := range c.Steps {
 				if !s.Voided && s.Date < e.EventDate {
 					return nil, fmt.Errorf("the case already has a %s stage on %s, before this sending date", s.Stage, s.Date)
 				}
+				if !s.Voided && s.Stage == StageReturned {
+					sentBack = s
+				}
+			}
+			// After a sent-back stage the board goes by that stage's due date, so a
+			// new date here would be saved and then ignored. Keep the first sending's.
+			if sentBack.Seq != 0 {
+				if e.DueDate != c.DueDate {
+					return nil, fmt.Errorf("case %s was sent back on %s (entry #%d) with a due date of %s, and the board goes by that date: to change it, void entry %d under Record & settings and record the sent-back stage again with the right date", CaseLabel(c.ID), sentBack.Date, sentBack.Seq, c.DueDate, sentBack.Seq)
+				}
+				prev, _ := l.bySeq(e.Corrects)
+				if cs := v.Corrected[e.Corrects]; len(cs) > 0 {
+					prev, _ = l.bySeq(cs[len(cs)-1])
+				}
+				e.DueDate = prev.DueDate
 			}
 		}
 

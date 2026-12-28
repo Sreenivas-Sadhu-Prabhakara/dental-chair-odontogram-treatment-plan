@@ -384,17 +384,16 @@ func PatientSummary(v *View, id int, today string, waitDays int) (Summary, error
 	return s, nil
 }
 
-// BillDetail writes a bill's lines out from the items it bills. The total is
-// the one hashed into the bill entry, not recomputed.
+// BillDetail writes a bill's lines out as they stood when it was issued, so a
+// voided bill still shows what was charged. The total is the one hashed into
+// the bill entry, not recomputed.
 func BillDetail(v *View, b *Bill) BillView {
 	out := BillView{Bill: *b, Lines: []PlanLine{}, TotalText: FormatMinor(b.Currency, b.Total)}
 	if p := v.Patients[b.Patient]; p != nil {
 		out.Patient = *p
 	}
-	for _, id := range b.Lines {
-		if it := v.Items[id]; it != nil {
-			out.Lines = append(out.Lines, PlanLine{Item: *it, ToothLabel: it.Tooth.Label(), FeeText: FormatMinor(it.Currency, it.FeeMinor)})
-		}
+	for _, it := range b.items {
+		out.Lines = append(out.Lines, PlanLine{Item: it, ToothLabel: it.Tooth.Label(), FeeText: FormatMinor(it.Currency, it.FeeMinor)})
 	}
 	return out
 }

@@ -75,6 +75,7 @@ type Bill struct {
 	Currency Currency `json:"currency"`
 	Voided   bool     `json:"voided"`
 	Reason   string   `json:"voidReason,omitempty"`
+	items    []Item   // the lines as they stood when the bill was issued
 }
 
 // Fee is the clinic's current price for a procedure code.
@@ -183,7 +184,12 @@ func Replay(entries []Entry) *View {
 		}
 	}
 
+	asOf := map[int]Entry{}    // a plan item's content as the walk reaches each entry
+	doneOn := map[int]string{} // the done date as the walk reaches each entry
 	for _, raw := range entries {
+		if raw.Kind == KindPlan && raw.Corrects != 0 && bySeq[raw.Corrects].Kind == KindPlan {
+			asOf[raw.Corrects] = raw
+		}
 		if raw.Kind == KindVoid || raw.Corrects != 0 {
 			continue
 		}
@@ -198,10 +204,14 @@ func Replay(entries []Entry) *View {
 			v.Findings[e.Seq] = &Finding{ID: e.Seq, Patient: e.Patient, Tooth: e.Tooth, Surfaces: e.Surfaces,
 				Condition: e.Condition, ObservedOn: e.EventDate, Note: e.Note, Corrected: corrected, Voided: voided}
 		case KindPlan:
+			asOf[e.Seq] = raw
 			v.Items[e.Seq] = &Item{ID: e.Seq, Patient: e.Patient, Tooth: e.Tooth, Surfaces: e.Surfaces, Code: e.Code,
 				Name: e.Name, FeeMinor: e.FeeMinor, Currency: e.Currency, PlannedOn: e.EventDate, Note: e.Note,
 				Status: StatusPlanned, Corrected: corrected, Voided: voided}
 		case KindDone, KindCancel:
+			if e.Kind == KindDone {
+				doneOn[e.Ref] = e.EventDate
+			}
 			if voided {
 				continue
 			}
@@ -221,6 +231,14 @@ func Replay(entries []Entry) *View {
 				Total: e.Total, Currency: e.Currency, Voided: voided}
 			if voided {
 				b.Reason = bySeq[v.Voided[e.Seq]].Reason
+			}
+			for _, line := range e.Lines {
+				if it, p := v.Items[line], asOf[line]; it != nil {
+					snap := *it
+					snap.Tooth, snap.Surfaces, snap.Code, snap.Name, snap.FeeMinor, snap.Currency, snap.Note = p.Tooth, p.Surfaces, p.Code, p.Name, p.FeeMinor, p.Currency, p.Note
+					snap.DoneOn = doneOn[line]
+					b.items = append(b.items, snap)
+				}
 			}
 			v.Bills[e.Seq] = b
 			if voided {
